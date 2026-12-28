@@ -1,0 +1,40 @@
+name: Build & Deploy portfolio
+
+on:
+  push:
+    branches: [dev, main]
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Action to run"
+        required: true
+        default: build-dev
+        type: choice
+        options:
+          - build-dev
+          - promote-prod
+      image_tag:
+        description: "Source image tag to promote or rollback to prod (defaults to dev)"
+        required: false
+        default: dev
+        type: string
+
+concurrency:
+  group: deploy-portfolio-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    permissions:
+      contents: read
+      packages: write
+    uses: syshcndr/infra/.github/workflows/deploy-macmini.yml@main
+    with:
+      container_port: "80"
+      mem_limit: "256m"
+      subdomain: "@"
+      domain: "suyashchandra.com"
+      action: ${{ inputs.action || '' }}
+      image_tag: ${{ inputs.image_tag || 'dev' }}
+    secrets:
+      MACMINI_SSH_KEY: ${{ secrets.MACMINI_SSH_KEY }}
