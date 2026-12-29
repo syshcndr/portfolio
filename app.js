@@ -250,6 +250,14 @@ function renderProjects() {
                 </ul>
                 <div class="card-foot">
                   <button type="button" class="n-link" data-open-project="${esc(p.id)}">VIEW DETAILS →</button>
+                  ${
+                    p.liveUrl || p.repoUrl
+                      ? `<div style="display:flex; gap:0.85rem;">
+                          ${p.liveUrl ? `<a class="n-link" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer">LIVE ↗</a>` : ''}
+                          ${p.repoUrl ? `<a class="n-link" href="${esc(p.repoUrl)}" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>` : ''}
+                        </div>`
+                      : ''
+                  }
                 </div>
               </article>
             `
@@ -405,9 +413,17 @@ function openModal(id) {
     <h2 id="modal-title" class="section-title" style="margin-bottom:0.65rem;">${esc(p.title)}</h2>
     <p class="card-copy" style="margin-bottom:0.6rem;">${esc(p.summary)}</p>
     <p class="card-copy" style="margin-bottom:1rem;">${esc(p.details)}</p>
-    <ul class="tags" style="margin-bottom:0.25rem;">
+    <ul class="tags" style="margin-bottom:${p.liveUrl || p.repoUrl ? '1.15rem' : '0.25rem'};">
       ${p.tech.map((t) => `<li class="tag">${esc(t)}</li>`).join('')}
     </ul>
+    ${
+      p.liveUrl || p.repoUrl
+        ? `<div class="actions" style="margin-top:0;">
+            ${p.liveUrl ? `<a class="n-btn n-btn--solid" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer">PLAY LIVE ↗</a>` : ''}
+            ${p.repoUrl ? `<a class="n-btn" href="${esc(p.repoUrl)}" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>` : ''}
+          </div>`
+        : ''
+    }
   `;
   modalEl.hidden = false;
 }

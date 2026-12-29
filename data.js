@@ -47,6 +47,17 @@ export const RESUME_DATA = {
 
   projects: [
     {
+      id: 'snow-bowl-clash',
+      category: '3D MULTIPLAYER',
+      year: 'LIVE',
+      title: 'Snow Bowl Clash',
+      summary: 'Fast-paced 3D arena snowball brawler with React Three Fiber, Rapier 3D physics, and an authoritative Node.js WebSocket server supporting up to 16 players per room across 6 winter arenas.',
+      details: 'Features 30 Hz authoritative server simulation (20 Hz state snapshots), Quick Play / private invite rooms / offline bots, shrinking blizzard storms, parachute power-ups, 3D locker progression, and adaptive desktop + mobile touch controls — self-hosted with Docker & Nginx.',
+      tech: ['React', 'TypeScript', 'Three.js', 'Rapier 3D', 'Node.js', 'WebSockets', 'Docker'],
+      liveUrl: 'https://snowball.suyashchandra.com',
+      repoUrl: 'https://github.com/syshcndr/snowballgame',
+    },
+    {
       id: 'iot-monitoring',
       category: 'FULL-STACK',
       year: 'FEATURED',
@@ -54,24 +65,6 @@ export const RESUME_DATA = {
       summary: 'Cloud-based platform to manage IoT devices with real-time data synchronization across multiple web & mobile client apps.',
       details: 'Unified JavaScript stack combining React web dashboards, React Native mobile apps, Express.js APIs, and MongoDB for real-time multi-client device sync.',
       tech: ['JavaScript', 'React', 'React Native', 'Express.js', 'MongoDB'],
-    },
-    {
-      id: 'flipr-kanban',
-      category: 'HACKATHON',
-      year: 'FLIPR 2020',
-      title: 'Kanban Project Manager',
-      summary: 'Web-based Kanban-style list-making project management application built for Flipr Hackathon 2020.',
-      details: 'Designed responsive task boards, column workflows, and fast client-side state updates for agile project tracking.',
-      tech: ['JavaScript', 'React', 'Node.js', 'HTML', 'CSS'],
-    },
-    {
-      id: 'hackovit-ncert',
-      category: 'HACKATHON',
-      year: 'HACKOVIT20',
-      title: 'NCERT & Doubt Solver App',
-      summary: 'Mobile application for easy access to NCERT textbooks alongside a student community for peer doubt solving.',
-      details: 'Built during Hackovit20 to make NCERT study materials effortless to browse on mobile with integrated community Q&A.',
-      tech: ['React Native', 'JavaScript', 'Mobile UX'],
     },
   ],
 
