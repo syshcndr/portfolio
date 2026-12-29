@@ -82,9 +82,27 @@
 
           <span class="footer-meta">suyashchandra.com</span>
 
+          <button type="button" class="real-fight-btn" id="real-fight-btn">
+            Show me a real Fight!
+          </button>
+
           <span class="footer-keys">KEYS: ← → · 1–5</span>
         </div>
       </footer>
+    </div>
+
+    <!-- Full-Screen Epic Fight Overlay (hidden until "Show me a real Fight!" is clicked) -->
+    <div class="epic-overlay" id="epic-overlay" hidden>
+      <canvas id="epic-canvas" aria-label="Full-screen epic stickman battle"></canvas>
+      <div class="epic-hud">
+        <span class="epic-hint">CLICK ANYWHERE FOR LIGHTNING STRIKE</span>
+        <button type="button" class="pager-btn" id="epic-mute-btn" aria-label="Toggle fight sound">
+          SFX: ON
+        </button>
+        <button type="button" class="pager-btn epic-exit-btn" id="epic-exit-btn">
+          EXIT FIGHT (ESC)
+        </button>
+      </div>
     </div>
 
     <!-- Project Details Modal -->

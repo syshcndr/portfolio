@@ -587,6 +587,95 @@ button { font: inherit; color: inherit; }
   display: none;
 }
 
+.real-fight-btn {
+  min-height: 28px;
+  padding: 0.22rem 0.72rem;
+  border: 1.5px solid var(--accent);
+  background: rgba(158, 59, 51, 0.1);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.real-fight-btn:hover {
+  background: var(--accent);
+  color: var(--bg);
+  transform: translateY(-1px);
+}
+
+/* Resume Shatter Transition when Epic Fight Launches */
+.resume-shell {
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+}
+
+body.epic-active .resume-shell {
+  opacity: 0;
+  transform: scale(1.06) rotate(-1deg);
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+.epic-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: transparent;
+}
+
+.epic-overlay[hidden] {
+  display: none;
+}
+
+#epic-canvas {
+  width: 100vw;
+  height: 100dvh;
+  display: block;
+  cursor: crosshair;
+}
+
+.epic-hud {
+  position: fixed;
+  top: 0.85rem;
+  right: 1rem;
+  z-index: 98;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.epic-hint {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-dark);
+  background: rgba(242, 238, 223, 0.88);
+  border: 1px solid var(--ink);
+  padding: 0.28rem 0.65rem;
+}
+
+.epic-exit-btn {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+  padding: 0.35rem 0.85rem;
+}
+
+.epic-exit-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+@media (min-width: 640px) {
+  .epic-hint { display: inline; }
+}
+
 /* Modal & Toast */
 .modal {
   position: fixed;
@@ -643,6 +732,26 @@ button { font: inherit; color: inherit; }
   .top-header__row {
     padding: 0.5rem 0.75rem;
     gap: 0.45rem;
+  }
+  .bottom-footer__row {
+    padding-inline: 0.55rem;
+    gap: 0.35rem;
+  }
+  .pager {
+    gap: 0.3rem;
+  }
+  .pager-btn {
+    padding: 0.14rem 0.4rem;
+    font-size: 0.62rem;
+    white-space: nowrap;
+  }
+  .pager-count {
+    font-size: 0.62rem;
+    white-space: nowrap;
+  }
+  .real-fight-btn {
+    padding: 0.18rem 0.48rem;
+    font-size: 0.6rem;
   }
   .duel-arena {
     height: 70px;

@@ -5,6 +5,7 @@ ARG GIT_SHA=""
 ARG GIT_BRANCH=""
 
 COPY version.json /tmp/version.json
+COPY index.html /tmp/index.html
 COPY .git /tmp/.git
 
 RUN set -eu; \
@@ -35,10 +36,14 @@ RUN set -eu; \
     BRANCH="${BRANCH:-unknown}"; \
     BUILT_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"; \
     printf '{"app":"portfolio","version":"%s","commit":"%s","branch":"%s","builtAt":"%s"}\n' \
-      "$VER" "$SHORT_SHA" "$BRANCH" "$BUILT_AT" > /out/version.json
+      "$VER" "$SHORT_SHA" "$BRANCH" "$BUILT_AT" > /out/version.json; \
+    sed -e "s|href=\"./styles.css\"|href=\"./styles.css?v=${SHORT_SHA}\"|g" \
+        -e "s|src=\"./app.js\"|src=\"./app.js?v=${SHORT_SHA}\"|g" \
+        /tmp/index.html > /out/index.html
 
 FROM nginx:alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY index.html styles.css app.js arena.js data.js favicon.svg /usr/share/nginx/html/
+COPY styles.css app.js arena.js epic-fight.js data.js favicon.svg /usr/share/nginx/html/
+COPY --from=meta /out/index.html /usr/share/nginx/html/index.html
 COPY --from=meta /out/version.json /usr/share/nginx/html/api/version.json
 EXPOSE 80
