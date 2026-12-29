@@ -25,7 +25,23 @@ Auto-provisioned from `syshcndr/infra` via GitHub Actions + Dockge + Cloudflare 
 ├── data.js         # Single source of truth for resume & portfolio content
 ├── arena.js        # 60 FPS canvas medieval stickman duel & comedy cameos
 ├── favicon.svg     # Vector monogram favicon
-└── Dockerfile      # Lightweight nginx:alpine static container
+├── version.json    # Application semantic version metadata
+├── nginx.conf      # Nginx config serving static assets & GET /api/version
+└── Dockerfile      # Lightweight nginx:alpine container (bakes image version & git SHA)
+```
+
+## Version API
+
+`GET /api/version` returns uncached JSON identifying the exact image version, Git commit SHA, branch, and UTC build timestamp baked into the running container:
+
+```json
+{
+  "app": "portfolio",
+  "version": "1.0.0",
+  "commit": "950ab2c",
+  "branch": "dev",
+  "builtAt": "2026-12-29T12:45:00Z"
+}
 ```
 
 ## Local Development
