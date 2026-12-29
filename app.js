@@ -83,14 +83,6 @@ function renderSummary() {
               <div class="metric__val">4+ YRS</div>
               <div class="metric__lbl">Full-Stack Experience</div>
             </div>
-            <div>
-              <div class="metric__val">4 DEVS</div>
-              <div class="metric__lbl">R&amp;D Squad Led</div>
-            </div>
-            <div>
-              <div class="metric__val">4 CERTS</div>
-              <div class="metric__lbl">Azure · CSM · NASSCOM</div>
-            </div>
           </div>
 
           <div class="actions">
