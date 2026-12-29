@@ -523,6 +523,18 @@ button { font: inherit; color: inherit; }
   border-color: var(--ink);
 }
 
+.contact-tile__k {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+.contact-tile__v {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink-dark);
+}
+
 /* ==========================================================================
    Bottom Footer
    ========================================================================== */
@@ -689,4 +701,29 @@ button { font: inherit; color: inherit; }
 
 @media (min-width: 1080px) {
   .grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  /* Larger, crisp desktop typography */
+  .view { max-width: 1140px; }
+  .identity__name { font-size: 1.08rem; }
+  .header-loc { font-size: 0.82rem; }
+  .nav-tab { font-size: 0.82rem; padding: 0.42rem 0.95rem; }
+  .kicker { font-size: 0.78rem; }
+  .display-name { font-size: 3rem; }
+  .lead { font-size: 1.08rem; line-height: 1.65; }
+  .section-title { font-size: 1.55rem; }
+  .card-title { font-size: 1.18rem; }
+  .card-copy { font-size: 0.98rem; line-height: 1.6; }
+  .bullets { font-size: 0.97rem; gap: 0.48rem; line-height: 1.58; }
+  .tag { font-size: 0.8rem; padding: 0.22rem 0.62rem; }
+  .meta-row { font-size: 0.84rem; }
+  .n-card__bar { font-size: 0.8rem; }
+  .metric__val { font-size: 1.55rem; }
+  .metric__lbl { font-size: 0.86rem; }
+  .n-btn { font-size: 0.82rem; padding: 0.55rem 1.25rem; }
+  .sub-tab { font-size: 0.78rem; padding: 0.32rem 0.88rem; }
+  .n-link { font-size: 0.82rem; }
+  .contact-tile__k { font-size: 0.76rem; }
+  .contact-tile__v { font-size: 1.02rem; }
+  .bottom-footer__row { font-size: 0.8rem; }
+  .pager-btn { font-size: 0.76rem; }
 }

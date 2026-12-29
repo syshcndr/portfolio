@@ -290,29 +290,29 @@ function renderContact() {
       <div class="grid grid--2">
         <a class="contact-tile" href="${esc(player.github)}" target="_blank" rel="noopener noreferrer">
           <div>
-            <div style="font-family:var(--font-mono); font-size:0.66rem; color:var(--ink-muted);">GITHUB</div>
-            <div style="font-weight:600; font-size:0.88rem; color:var(--ink-dark);">${esc(player.githubLabel)}</div>
+            <div class="contact-tile__k">GITHUB</div>
+            <div class="contact-tile__v">${esc(player.githubLabel)}</div>
           </div>
           <span style="color:var(--accent); font-weight:700;">↗</span>
         </a>
         <a class="contact-tile" href="${esc(player.linkedin)}" target="_blank" rel="noopener noreferrer">
           <div>
-            <div style="font-family:var(--font-mono); font-size:0.66rem; color:var(--ink-muted);">LINKEDIN</div>
-            <div style="font-weight:600; font-size:0.88rem; color:var(--ink-dark);">${esc(player.linkedinLabel)}</div>
+            <div class="contact-tile__k">LINKEDIN</div>
+            <div class="contact-tile__v">${esc(player.linkedinLabel)}</div>
           </div>
           <span style="color:var(--accent); font-weight:700;">↗</span>
         </a>
         <a class="contact-tile" href="mailto:${esc(player.email)}">
           <div>
-            <div style="font-family:var(--font-mono); font-size:0.66rem; color:var(--ink-muted);">EMAIL</div>
-            <div style="font-weight:600; font-size:0.88rem; color:var(--ink-dark);">${esc(player.email)}</div>
+            <div class="contact-tile__k">EMAIL</div>
+            <div class="contact-tile__v">${esc(player.email)}</div>
           </div>
           <span style="color:var(--accent); font-weight:700;">↗</span>
         </a>
         <a class="contact-tile" href="tel:${esc(player.phone)}">
           <div>
-            <div style="font-family:var(--font-mono); font-size:0.66rem; color:var(--ink-muted);">PHONE</div>
-            <div style="font-weight:600; font-size:0.88rem; color:var(--ink-dark);">${esc(player.phone)}</div>
+            <div class="contact-tile__k">PHONE</div>
+            <div class="contact-tile__v">${esc(player.phone)}</div>
           </div>
           <span style="color:var(--accent); font-weight:700;">↗</span>
         </a>
