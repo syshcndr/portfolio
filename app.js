@@ -363,6 +363,7 @@ function go(id) {
   if (!SECTIONS.includes(id)) return;
   state.section = id;
   render();
+  if (stageEl) stageEl.scrollTop = 0;
 }
 
 function step(delta) {
