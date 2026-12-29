@@ -25,45 +25,45 @@ export function initStickmanArena(canvas) {
   // Format: [speakerIndex (0|1), text, durationFrames]
   const DIALOGUES = {
     elephant_chase: [
-      [0, 'HOLD ON...', 65],
-      [1, 'IS THAT AN ELEPHANT?!', 85],
-      [0, 'SHOULD WE HELP HIM?', 80],
-      [1, 'NAH. NOT OUR PROBLEM.', 85],
+      [0, 'HOLD ON...', 100],
+      [1, 'IS THAT AN ELEPHANT?!', 125],
+      [0, 'SHOULD WE HELP HIM?', 120],
+      [1, 'NAH. NOT OUR PROBLEM.', 130],
     ],
     goose_chase: [
-      [0, 'WAIT A SECOND...', 65],
-      [1, 'A KNIGHT RUNNING FROM A GOOSE?!', 95],
-      [0, 'TO BE FAIR, GEESE ARE EVIL.', 90],
-      [1, 'FAIR POINT.', 70],
+      [0, 'WAIT A SECOND...', 100],
+      [1, 'A KNIGHT RUNNING FROM A GOOSE?!', 140],
+      [0, 'TO BE FAIR, GEESE ARE EVIL.', 130],
+      [1, 'FAIR POINT.', 105],
     ],
     monk_walk: [
-      [0, 'PAUSE. MONK COMING.', 75],
-      [1, 'AFTER YOU, FATHER.', 85],
-      [0, 'VERY PEACEFUL GUY.', 80],
-      [1, 'OKAY HE LEFT. FIGHT!', 75],
+      [0, 'PAUSE. MONK COMING.', 110],
+      [1, 'AFTER YOU, FATHER.', 125],
+      [0, 'VERY PEACEFUL GUY.', 120],
+      [1, 'OKAY HE LEFT. FIGHT!', 115],
     ],
     dragon_sneeze: [
-      [0, 'DID IT JUST SNEEZE FIRE?!', 90],
-      [1, 'BLESS YOU??', 75],
-      [0, 'ROUGH POLLEN SEASON.', 85],
+      [0, 'DID IT JUST SNEEZE FIRE?!', 130],
+      [1, 'BLESS YOU??', 110],
+      [0, 'ROUGH POLLEN SEASON.', 125],
     ],
     ufo_lost: [
-      [0, 'PAUSE. WHAT IS THAT?', 80],
-      [1, 'FLYING METAL SKY-BOWL?', 85],
-      [0, 'DEFINITELY NOT MEDIEVAL.', 85],
+      [0, 'PAUSE. WHAT IS THAT?', 120],
+      [1, 'FLYING METAL SKY-BOWL?', 125],
+      [0, 'DEFINITELY NOT MEDIEVAL.', 130],
     ],
     cheese_wheel: [
-      [0, 'JUMP!! CHEESE!!', 65],
-      [1, 'WAS THAT CHEDDAR?', 80],
-      [0, 'LOOKED LIKE GOUDA.', 80],
+      [0, 'JUMP!! CHEESE!!', 100],
+      [1, 'WAS THAT CHEDDAR?', 120],
+      [0, 'LOOKED LIKE GOUDA.', 120],
     ],
     bard: [
-      [0, 'WAIT, WE HAVE THEME MUSIC?', 85],
-      [1, 'FINALLY, SOME BUDGET.', 80],
+      [0, 'WAIT, WE HAVE THEME MUSIC?', 130],
+      [1, 'FINALLY, SOME BUDGET.', 120],
     ],
     nope_reaction: [
-      [0, 'WHY DOES EVERYONE LEAVE?', 85],
-      [1, 'PROBABLY THE HALBERD.', 85],
+      [0, 'WHY DOES EVERYONE LEAVE?', 125],
+      [1, 'PROBABLY THE HALBERD.', 125],
     ],
   };
 
@@ -142,13 +142,13 @@ export function initStickmanArena(canvas) {
       fighters[1 - next.speaker].speechTimer = 0;
       f.speech = next.text;
       f.speechTimer = next.dur;
-      convoTimer = next.dur + 12;
+      convoTimer = next.dur + 22;
     }
   }
 
   function spawnPopup(x, y, text, isCrimson = true) {
     popups.push({
-      x, y, text, vy: -0.35, life: 1, decay: 0.015,
+      x, y, text, vy: -0.24, life: 1, decay: 0.009,
       color: isCrimson ? '#9e3b33' : '#2c2923',
     });
   }
@@ -263,34 +263,34 @@ export function initStickmanArena(canvas) {
       });
     } else if (type === 'elephant_chase') {
       actors.push({
-        type, dir, x: dir > 0 ? -115 : W + 115, speed: 1.38, phase: 0,
+        type, dir, x: dir > 0 ? -115 : W + 115, speed: 1.15, phase: 0,
         pausesDuel: true, convoStarted: false,
       });
     } else if (type === 'goose_chase') {
       actors.push({
-        type, dir, x: dir > 0 ? -85 : W + 85, speed: 1.85, phase: 0,
+        type, dir, x: dir > 0 ? -85 : W + 85, speed: 1.5, phase: 0,
         pausesDuel: true, convoStarted: false,
       });
     } else if (type === 'cheese_wheel') {
       actors.push({
-        type, dir, x: dir > 0 ? -30 : W + 30, speed: 2.25, rot: 0, phase: 0,
+        type, dir, x: dir > 0 ? -30 : W + 30, speed: 2.0, rot: 0, phase: 0,
         pausesDuel: true, convoStarted: false,
       });
     } else if (type === 'bard') {
       const targetX = dir > 0 ? W * 0.14 : W * 0.86;
       actors.push({
         type, dir, entryDir: dir, x: dir > 0 ? -24 : W + 24, targetX,
-        mode: 'walk', playTimer: 220, phase: 0, pausesDuel: false, convoStarted: false,
+        mode: 'walk', playTimer: 260, phase: 0, pausesDuel: false, convoStarted: false,
       });
     } else if (type === 'ufo_lost') {
       actors.push({
         type, dir, x: dir > 0 ? -65 : W + 65, y: Math.max(20, H * 0.24),
-        speed: 1.2, phase: 0, pausesDuel: true, convoStarted: false,
+        speed: 0.95, phase: 0, pausesDuel: true, convoStarted: false,
       });
     } else {
       actors.push({
         type: 'dragon_sneeze', dir, x: dir > 0 ? -90 : W + 90, y: Math.max(22, H * 0.26),
-        speed: 1.75, phase: 0, pausesDuel: true, convoStarted: false,
+        speed: 1.45, phase: 0, pausesDuel: true, convoStarted: false,
       });
     }
   }
@@ -375,7 +375,7 @@ export function initStickmanArena(canvas) {
           const triggerDist = Math.min(175, W * 0.25);
           if (distToFight < triggerDist || (c.entryDir > 0 && c.x > W * 0.26) || (c.entryDir < 0 && c.x < W * 0.74)) {
             c.mode = 'shock';
-            c.shockTimer = 64;
+            c.shockTimer = 88;
             c.hatVy = -3.8;
             spawnDust(c.x, c.entryDir, 4);
           }
@@ -943,9 +943,9 @@ export function initStickmanArena(canvas) {
 
     // When the spectacle finishes passing, hold a longer comedic pause & let them finish talking before resuming!
     if (wasObserving && !observed) {
-      resumeHoldTimer = 165; // ~2.75 seconds pause after the scene exits
+      resumeHoldTimer = 210; // ~3.5 seconds pause after the scene exits
       const line = RESUME_LINES[Math.floor(Math.random() * RESUME_LINES.length)];
-      convoQueue.push({ speaker: Math.random() > 0.5 ? 0 : 1, text: line, dur: 95 });
+      convoQueue.push({ speaker: Math.random() > 0.5 ? 0 : 1, text: line, dur: 130 });
     }
     wasObserving = Boolean(observed);
 
