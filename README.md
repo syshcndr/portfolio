@@ -10,7 +10,7 @@ Auto-provisioned from `syshcndr/infra` via GitHub Actions + Dockge + Cloudflare 
 ## Features
 
 - **Zero-Scroll Responsive SPA (`100dvh`):** Fits cleanly across desktop, tablet, and mobile viewports with zero page scrolling.
-- **5 Structured Resume Views:** `Summary`, `Experience` (Sapiens & IBM), `Projects` (filterable with detail modal), `Skills & Education` (Technical Skills, Education & Certifications, Achievements), and `Contact` (direct links + one-click copy email).
+- **5 Structured Resume Views:** `Summary`, `Experience` (Sapiens & IBM), `Projects` (filterable with detail modal), `Skills & Education` (Technical Skills, Education & Certifications), and `Contact` (direct links + one-click copy email).
 - **Keyboard Navigation:** Use `←` / `→` to step between sections, `1`–`5` to jump directly, and `Esc` to close modals.
 - **Interactive Medieval Comedy Arena (`arena.js`):** Articulated ink stickmen dueling along the footer border who pause, watch, and exchange deadpan conversations whenever random cameos pass by (war elephant chase, peaceful monk, angry goose chasing a knight, rolling cheese wheel, sideline bard, sneezing dragon, lost UFO, and fleeing passersby). Click or tap the arena to swap weapons and trigger a cameo.
 - **Zero-Build Static Architecture:** Plain HTML, CSS, and ES modules served directly by `nginx:alpine`.

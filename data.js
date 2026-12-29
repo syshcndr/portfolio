@@ -151,21 +151,6 @@ export const RESUME_DATA = {
     period: '2018 – 2022',
   },
 
-  trophies: [
-    {
-      title: 'Hacktoberfest 2020 — Open Source',
-      desc: 'Contributed documentation to Open Source projects including Gatsby and Appwrite.',
-    },
-    {
-      title: 'Flipr Hackathon 2020',
-      desc: 'Developed a Kanban-style list-making Project Management Web Application.',
-    },
-    {
-      title: 'Hackovit20',
-      desc: 'Built a mobile app for quick NCERT book access and community doubt solving.',
-    },
-  ],
-
   certifications: [
     'Microsoft Certified: Azure Fundamentals',
     'Certified ScrumMaster (CSM)',

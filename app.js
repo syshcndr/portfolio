@@ -208,7 +208,7 @@ function renderProjects() {
 }
 
 function renderSkills() {
-  const { skills, education, certifications, trophies } = RESUME_DATA;
+  const { skills, education, certifications } = RESUME_DATA;
   let body = '';
 
   if (state.skillsTab === 'stack') {
@@ -231,7 +231,7 @@ function renderSkills() {
           .join('')}
       </div>
     `;
-  } else if (state.skillsTab === 'edu') {
+  } else {
     body = `
       <div class="grid grid--2">
         <article class="n-card">
@@ -253,21 +253,6 @@ function renderSkills() {
         </article>
       </div>
     `;
-  } else {
-    body = `
-      <div class="grid grid--3">
-        ${trophies
-          .map(
-            (t) => `
-          <article class="n-card">
-            <h3 class="card-title">${esc(t.title)}</h3>
-            <p class="card-copy">${esc(t.desc)}</p>
-          </article>
-        `
-          )
-          .join('')}
-      </div>
-    `;
   }
 
   return `
@@ -280,7 +265,6 @@ function renderSkills() {
         <div class="sub-tabs" role="tablist">
           <button type="button" class="sub-tab ${state.skillsTab === 'stack' ? 'is-active' : ''}" data-skills="stack">TECHNICAL SKILLS</button>
           <button type="button" class="sub-tab ${state.skillsTab === 'edu' ? 'is-active' : ''}" data-skills="edu">EDUCATION &amp; CERTS</button>
-          <button type="button" class="sub-tab ${state.skillsTab === 'trophies' ? 'is-active' : ''}" data-skills="trophies">ACHIEVEMENTS</button>
         </div>
       </div>
       ${body}
