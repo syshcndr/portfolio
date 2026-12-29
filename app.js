@@ -2,7 +2,7 @@ import { RESUME_DATA } from './data.js';
 import { initStickmanArena } from './arena.js';
 import { startEpicFight } from './epic-fight.js';
 
-const SECTIONS = ['summary', 'experience', 'projects', 'skills', 'contact'];
+const SECTIONS = ['summary', 'experience', 'projects', 'skills'];
 
 const stageEl = document.getElementById('resume-stage');
 const counterEl = document.getElementById('page-counter');
@@ -22,7 +22,6 @@ let activeEpicFight = null;
 const state = {
   section: 'summary',
   expIdx: 0,
-  projectFilter: 'ALL',
   skillsTab: 'stack',
 };
 
@@ -38,67 +37,135 @@ function esc(str) {
 /* ==========================================================================
    Clean Professional Resume Views
    ========================================================================== */
+function renderContactRail() {
+  const { profile } = RESUME_DATA;
+  return `
+    <aside class="n-card contact-rail" aria-label="Contact details">
+      <div>
+        <div class="n-card__bar">
+          <span>CONTACT</span>
+        </div>
+        <a class="meta-row meta-row--link" href="mailto:${esc(profile.email)}">
+          <span class="meta-k">EMAIL</span>
+          <span class="meta-v">${esc(profile.email)} ↗</span>
+        </a>
+        <a class="meta-row meta-row--link" href="tel:${esc(profile.phone)}">
+          <span class="meta-k">PHONE</span>
+          <span class="meta-v">${esc(profile.phone)} ↗</span>
+        </a>
+        <a class="meta-row meta-row--link" href="${esc(profile.github)}" target="_blank" rel="noopener noreferrer">
+          <span class="meta-k">GITHUB</span>
+          <span class="meta-v">${esc(profile.githubLabel)} ↗</span>
+        </a>
+        <a class="meta-row meta-row--link" href="${esc(profile.linkedin)}" target="_blank" rel="noopener noreferrer">
+          <span class="meta-k">LINKEDIN</span>
+          <span class="meta-v">${esc(profile.linkedinLabel)} ↗</span>
+        </a>
+      </div>
+
+      <div class="contact-rail__actions">
+        <a class="n-btn n-btn--solid" href="mailto:${esc(profile.email)}">EMAIL →</a>
+        <button type="button" class="n-btn" data-copy-email>COPY EMAIL</button>
+      </div>
+    </aside>
+  `;
+}
+
+const SECTION_LABELS = {
+  summary: 'SUMMARY',
+  experience: 'EXPERIENCE',
+  projects: 'PROJECTS',
+  skills: 'SKILLS',
+};
+
+function renderStageTabs() {
+  return `
+    <div class="section-head">
+      <nav class="stage-tabs" aria-label="Resume sections">
+        ${SECTIONS.map(
+          (id) => `
+          <button
+            type="button"
+            class="stage-tab ${state.section === id ? 'is-active' : ''}"
+            data-go="${id}"
+            aria-current="${state.section === id ? 'page' : 'false'}"
+          >
+            <span>${SECTION_LABELS[id]}</span>
+          </button>
+        `
+        ).join('')}
+      </nav>
+    </div>
+  `;
+}
+
+function getDynamicExperience(startDateStr = '2022-07-12') {
+  const [sy, sm, sd] = startDateStr.split('-').map(Number);
+  const now = new Date();
+  let years = now.getFullYear() - sy;
+  let months = now.getMonth() + 1 - sm;
+  if (now.getDate() < sd) months -= 1;
+  if (months < 0) {
+    years -= 1;
+    months += 12;
+  }
+  const yPart = `${years} yr${years === 1 ? '' : 's'}`;
+  const mPart = months > 0 ? ` ${months} mo${months === 1 ? '' : 's'}` : '';
+  return `${yPart}${mPart}`;
+}
+
 function renderSummary() {
-  const { player } = RESUME_DATA;
+  const { profile } = RESUME_DATA;
+  const expDuration = getDynamicExperience(profile.careerStart);
   return `
     <section class="view">
+      ${renderStageTabs()}
       <div class="summary-grid">
-        <aside class="n-card summary-rail">
+        <aside class="n-card summary-rail" aria-label="Profile overview">
           <div>
             <div class="n-card__bar">
               <span>PROFILE</span>
-              <span>■</span>
             </div>
             <div class="meta-row">
               <span class="meta-k">ROLE</span>
-              <span class="meta-v">FullStack Developer</span>
+              <span class="meta-v">${esc(profile.role)}</span>
             </div>
             <div class="meta-row">
               <span class="meta-k">COMPANY</span>
-              <span class="meta-v">Sapiens (R&amp;D)</span>
+              <span class="meta-v">${esc(profile.company)}</span>
             </div>
             <div class="meta-row">
               <span class="meta-k">LOCATION</span>
-              <span class="meta-v">Bengaluru, India</span>
+              <span class="meta-v">${esc(profile.location)}</span>
             </div>
             <div class="meta-row">
               <span class="meta-k">EDUCATION</span>
-              <span class="meta-v">B.Tech CSE · VIT</span>
+              <span class="meta-v">${esc(profile.educationShort)}</span>
             </div>
           </div>
 
           <ul class="tags" aria-label="Core technologies">
-            <li class="tag">Next.js</li>
-            <li class="tag">React</li>
-            <li class="tag">TypeScript</li>
-            <li class="tag">Node.js</li>
-            <li class="tag">Docker</li>
-            <li class="tag">Azure</li>
+            ${profile.coreTech.map((t) => `<li class="tag">${esc(t)}</li>`).join('')}
           </ul>
         </aside>
 
-        <div class="n-card">
-          <div class="n-card__bar">
-            <span>CURRICULUM VITAE</span>
-            <span>SUYASHCHANDRA.COM</span>
-          </div>
-          <span class="kicker">FULLSTACK DEVELOPER · SAPIENS R&amp;D</span>
-          <h1 class="display-name">${esc(player.name)}</h1>
-          <p class="lead">${esc(player.bio)}</p>
-
-          <div class="metrics-row" aria-label="Career highlights">
-            <div>
-              <div class="metric__val">4+ YRS</div>
-              <div class="metric__lbl">Full-Stack Experience</div>
+        <div class="n-card summary-main">
+          <div>
+            <div class="n-card__bar">
+              <span>CURRICULUM VITAE</span>
             </div>
+            <span class="kicker">PROFESSIONAL SUMMARY</span>
+            <h1 class="display-name">${esc(profile.name)}</h1>
+            <p class="lead">${esc(profile.bio)}</p>
           </div>
 
-          <div class="actions">
-            <button type="button" class="n-btn n-btn--solid" data-go="experience">EXPERIENCE →</button>
-            <button type="button" class="n-btn" data-go="projects">PROJECTS</button>
-            <button type="button" class="n-btn" data-go="contact">CONTACT</button>
+          <div class="cv-exp" aria-label="Dynamic work experience">
+            <span class="cv-exp__k">EXPERIENCE</span>
+            <span class="cv-exp__v">${esc(expDuration)}</span>
           </div>
         </div>
+
+        ${renderContactRail()}
       </div>
     </section>
   `;
@@ -108,108 +175,90 @@ function renderExperience() {
   const exp = RESUME_DATA.experience[state.expIdx] || RESUME_DATA.experience[0];
   return `
     <section class="view">
-      <div class="section-head">
-        <div>
-          <span class="kicker" style="margin-bottom:0.15rem;">WORK HISTORY</span>
-          <h2 class="section-title">Experience</h2>
-        </div>
-        <div class="sub-tabs" role="tablist" aria-label="Select employer">
-          ${RESUME_DATA.experience
-            .map(
-              (item, idx) => `
-            <button
-              type="button"
-              class="sub-tab ${idx === state.expIdx ? 'is-active' : ''}"
-              data-exp="${idx}"
-              role="tab"
-              aria-selected="${idx === state.expIdx ? 'true' : 'false'}"
-            >
-              ${esc(item.company.toUpperCase())} (${idx === 0 ? '2022–PRESENT' : '2022'})
-            </button>
-          `
-            )
-            .join('')}
-        </div>
+      ${renderStageTabs()}
+      <div class="summary-grid">
+        <aside class="n-card category-rail" aria-label="Select employer">
+          <div>
+            <div class="n-card__bar">
+              <span>COMPANIES</span>
+            </div>
+            <div class="rail-nav" role="tablist" aria-label="Select employer">
+              ${RESUME_DATA.experience
+                .map(
+                  (item, idx) => `
+                <button
+                  type="button"
+                  class="rail-item ${idx === state.expIdx ? 'is-active' : ''}"
+                  data-exp="${idx}"
+                  role="tab"
+                  aria-selected="${idx === state.expIdx ? 'true' : 'false'}"
+                >
+                  <span class="rail-item__main">
+                    <span>${esc(item.company.toUpperCase())}</span>
+                  </span>
+                  <span class="rail-item__meta">${idx === 0 ? '2022–NOW' : '2022'}</span>
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+        </aside>
+
+        <article class="n-card">
+          <div class="n-card__bar">
+            <span>${esc(exp.company.toUpperCase())} · ${esc(exp.location.toUpperCase())}</span>
+            <span>${esc(exp.period)}</span>
+          </div>
+
+          <h3 class="card-title" style="font-size:1.1rem;">${esc(exp.role)}</h3>
+
+          <ul class="bullets">
+            ${exp.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}
+          </ul>
+
+          <ul class="tags" aria-label="Technologies used">
+            ${exp.tech.map((t) => `<li class="tag">${esc(t)}</li>`).join('')}
+          </ul>
+        </article>
+
+        ${renderContactRail()}
       </div>
-
-      <article class="n-card">
-        <div class="n-card__bar">
-          <span>${esc(exp.company.toUpperCase())} · ${esc(exp.location.toUpperCase())}</span>
-          <span>${esc(exp.period)}</span>
-        </div>
-
-        <h3 class="card-title" style="font-size:1.1rem;">${esc(exp.role)}</h3>
-
-        <ul class="bullets">
-          ${exp.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}
-        </ul>
-
-        <ul class="tags" aria-label="Technologies used">
-          ${exp.loot.map((t) => `<li class="tag">${esc(t)}</li>`).join('')}
-        </ul>
-      </article>
     </section>
   `;
 }
 
 function renderProjects() {
-  const cats = ['ALL', ...new Set(RESUME_DATA.projects.map((p) => p.category))];
-  const items =
-    state.projectFilter === 'ALL'
-      ? RESUME_DATA.projects
-      : RESUME_DATA.projects.filter((p) => p.category === state.projectFilter);
-
   return `
     <section class="view">
-      <div class="section-head">
-        <div>
-          <span class="kicker" style="margin-bottom:0.15rem;">SELECTED WORK</span>
-          <h2 class="section-title">Projects</h2>
+      ${renderStageTabs()}
+      <div class="section-with-contact">
+        <div class="section-main">
+          <div class="grid grid--2">
+            ${RESUME_DATA.projects
+              .map(
+                (p) => `
+              <article class="n-card">
+                <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.68rem; color:var(--ink-muted); margin-bottom:0.3rem;">
+                  <span>${esc(p.category)}</span>
+                  <span style="color:var(--accent); font-weight:600;">${esc(p.year)}</span>
+                </div>
+                <h3 class="card-title">${esc(p.title)}</h3>
+                <p class="card-copy">${esc(p.summary)}</p>
+                <ul class="tags" style="margin-top:0.55rem;">
+                  ${p.tech.slice(0, 4).map((t) => `<li class="tag">${esc(t)}</li>`).join('')}
+                </ul>
+                <div class="card-foot">
+                  <button type="button" class="n-link" data-open-project="${esc(p.id)}">VIEW DETAILS →</button>
+                </div>
+              </article>
+            `
+              )
+              .join('')}
+          </div>
         </div>
-        <div class="sub-tabs" role="tablist" aria-label="Filter projects">
-          ${cats
-            .map(
-              (cat) => `
-            <button
-              type="button"
-              class="sub-tab ${cat === state.projectFilter ? 'is-active' : ''}"
-              data-filter="${esc(cat)}"
-              role="tab"
-              aria-selected="${cat === state.projectFilter ? 'true' : 'false'}"
-            >
-              ${esc(cat)}
-            </button>
-          `
-            )
-            .join('')}
-        </div>
-      </div>
 
-      <div class="grid grid--2">
-        ${items
-          .map(
-            (p) => `
-          <article class="n-card">
-            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.68rem; color:var(--ink-muted); margin-bottom:0.3rem;">
-              <span>${esc(p.category)}</span>
-              <span style="color:var(--accent); font-weight:600;">${esc(p.year)}</span>
-            </div>
-            <h3 class="card-title">${esc(p.title)}</h3>
-            <p class="card-copy">${esc(p.summary)}</p>
-            <ul class="tags" style="margin-top:0.55rem;">
-              ${p.tech.slice(0, 4).map((t) => `<li class="tag">${esc(t)}</li>`).join('')}
-            </ul>
-            <div class="card-foot">
-              <button type="button" class="n-link" data-open-project="${esc(p.id)}">VIEW DETAILS →</button>
-              <div style="display:flex; gap:0.85rem;">
-                ${p.liveUrl ? `<a class="n-link" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer">LIVE ↗</a>` : ''}
-                <a class="n-link" href="${esc(p.repoUrl)}" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
-              </div>
-            </div>
-          </article>
-        `
-          )
-          .join('')}
+        ${renderContactRail()}
       </div>
     </section>
   `;
@@ -228,7 +277,6 @@ function renderSkills() {
           <article class="n-card">
             <div class="n-card__bar">
               <span>${esc(s.group)}</span>
-              <span>■</span>
             </div>
             <ul class="tags">
               ${s.items.map((item) => `<li class="tag">${esc(item)}</li>`).join('')}
@@ -265,70 +313,45 @@ function renderSkills() {
 
   return `
     <section class="view">
-      <div class="section-head">
-        <div>
-          <span class="kicker" style="margin-bottom:0.15rem;">QUALIFICATIONS</span>
-          <h2 class="section-title">Skills &amp; Education</h2>
+      ${renderStageTabs()}
+      <div class="summary-grid">
+        <aside class="n-card category-rail" aria-label="Select qualification category">
+          <div>
+            <div class="n-card__bar">
+              <span>CATEGORIES</span>
+            </div>
+            <div class="rail-nav" role="tablist" aria-label="Select qualification category">
+              <button
+                type="button"
+                class="rail-item ${state.skillsTab === 'stack' ? 'is-active' : ''}"
+                data-skills="stack"
+                role="tab"
+                aria-selected="${state.skillsTab === 'stack' ? 'true' : 'false'}"
+              >
+                <span class="rail-item__main">
+                  <span>TECHNICAL SKILLS</span>
+                </span>
+              </button>
+              <button
+                type="button"
+                class="rail-item ${state.skillsTab === 'edu' ? 'is-active' : ''}"
+                data-skills="edu"
+                role="tab"
+                aria-selected="${state.skillsTab === 'edu' ? 'true' : 'false'}"
+              >
+                <span class="rail-item__main">
+                  <span>EDUCATION &amp; CERTS</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <div class="section-main">
+          ${body}
         </div>
-        <div class="sub-tabs" role="tablist">
-          <button type="button" class="sub-tab ${state.skillsTab === 'stack' ? 'is-active' : ''}" data-skills="stack">TECHNICAL SKILLS</button>
-          <button type="button" class="sub-tab ${state.skillsTab === 'edu' ? 'is-active' : ''}" data-skills="edu">EDUCATION &amp; CERTS</button>
-        </div>
-      </div>
-      ${body}
-    </section>
-  `;
-}
 
-function renderContact() {
-  const { player } = RESUME_DATA;
-  return `
-    <section class="view">
-      <div class="section-head">
-        <div>
-          <span class="kicker" style="margin-bottom:0.15rem;">GET IN TOUCH</span>
-          <h2 class="section-title">Contact</h2>
-        </div>
-      </div>
-
-      <p class="card-copy" style="max-width:58ch;">
-        Based in Bengaluru, India. Open to full-stack engineering roles, R&amp;D initiatives, and technical collaborations.
-      </p>
-
-      <div class="grid grid--2">
-        <a class="contact-tile" href="${esc(player.github)}" target="_blank" rel="noopener noreferrer">
-          <div>
-            <div class="contact-tile__k">GITHUB</div>
-            <div class="contact-tile__v">${esc(player.githubLabel)}</div>
-          </div>
-          <span style="color:var(--accent); font-weight:700;">↗</span>
-        </a>
-        <a class="contact-tile" href="${esc(player.linkedin)}" target="_blank" rel="noopener noreferrer">
-          <div>
-            <div class="contact-tile__k">LINKEDIN</div>
-            <div class="contact-tile__v">${esc(player.linkedinLabel)}</div>
-          </div>
-          <span style="color:var(--accent); font-weight:700;">↗</span>
-        </a>
-        <a class="contact-tile" href="mailto:${esc(player.email)}">
-          <div>
-            <div class="contact-tile__k">EMAIL</div>
-            <div class="contact-tile__v">${esc(player.email)}</div>
-          </div>
-          <span style="color:var(--accent); font-weight:700;">↗</span>
-        </a>
-        <a class="contact-tile" href="tel:${esc(player.phone)}">
-          <div>
-            <div class="contact-tile__k">PHONE</div>
-            <div class="contact-tile__v">${esc(player.phone)}</div>
-          </div>
-          <span style="color:var(--accent); font-weight:700;">↗</span>
-        </a>
-      </div>
-
-      <div class="actions" style="margin-top:0.25rem;">
-        <a class="n-btn n-btn--solid" href="mailto:${esc(player.email)}">EMAIL SUYASH →</a>
-        <button type="button" class="n-btn" id="copy-email-btn">COPY EMAIL</button>
+        ${renderContactRail()}
       </div>
     </section>
   `;
@@ -340,15 +363,11 @@ function render() {
     experience: renderExperience,
     projects: renderProjects,
     skills: renderSkills,
-    contact: renderContact,
   };
   stageEl.innerHTML = (map[state.section] || renderSummary)();
 
   const idx = SECTIONS.indexOf(state.section);
   if (counterEl) counterEl.textContent = `0${idx + 1} / 0${SECTIONS.length}`;
-  document.querySelectorAll('.nav-tab').forEach((btn) => {
-    btn.classList.toggle('is-active', btn.dataset.go === state.section);
-  });
 }
 
 function go(id) {
@@ -386,13 +405,9 @@ function openModal(id) {
     <h2 id="modal-title" class="section-title" style="margin-bottom:0.65rem;">${esc(p.title)}</h2>
     <p class="card-copy" style="margin-bottom:0.6rem;">${esc(p.summary)}</p>
     <p class="card-copy" style="margin-bottom:1rem;">${esc(p.details)}</p>
-    <ul class="tags" style="margin-bottom:1.15rem;">
+    <ul class="tags" style="margin-bottom:0.25rem;">
       ${p.tech.map((t) => `<li class="tag">${esc(t)}</li>`).join('')}
     </ul>
-    <div class="actions" style="margin-top:0;">
-      ${p.liveUrl ? `<a class="n-btn n-btn--solid" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer">OPEN LIVE ↗</a>` : ''}
-      <a class="n-btn" href="${esc(p.repoUrl)}" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
-    </div>
   `;
   modalEl.hidden = false;
 }
@@ -408,9 +423,6 @@ document.addEventListener('click', async (e) => {
   const expBtn = e.target.closest('[data-exp]');
   if (expBtn) { state.expIdx = Number(expBtn.dataset.exp || 0); render(); return; }
 
-  const fBtn = e.target.closest('[data-filter]');
-  if (fBtn) { state.projectFilter = fBtn.dataset.filter || 'ALL'; render(); return; }
-
   const sBtn = e.target.closest('[data-skills]');
   if (sBtn) { state.skillsTab = sBtn.dataset.skills || 'stack'; render(); return; }
 
@@ -419,12 +431,12 @@ document.addEventListener('click', async (e) => {
 
   if (e.target.hasAttribute('data-close-modal')) { closeModal(); return; }
 
-  if (e.target.closest('#copy-email-btn')) {
+  if (e.target.closest('[data-copy-email]')) {
     try {
-      await navigator.clipboard.writeText(RESUME_DATA.player.email);
-      showToast(`Copied ${RESUME_DATA.player.email}`);
+      await navigator.clipboard.writeText(RESUME_DATA.profile.email);
+      showToast(`Copied ${RESUME_DATA.profile.email}`);
     } catch {
-      showToast(RESUME_DATA.player.email);
+      showToast(RESUME_DATA.profile.email);
     }
   }
 });
@@ -466,5 +478,5 @@ window.addEventListener('keydown', (e) => {
     return;
   } else if (e.key === 'ArrowRight') step(1);
   else if (e.key === 'ArrowLeft') step(-1);
-  else if (e.key >= '1' && e.key <= '5') go(SECTIONS[Number(e.key) - 1]);
+  else if (e.key >= '1' && e.key <= '4') go(SECTIONS[Number(e.key) - 1]);
 });
