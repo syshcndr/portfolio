@@ -43,7 +43,7 @@ RUN set -eu; \
 
 FROM nginx:alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY styles.css app.js arena.js data.js favicon.svg /usr/share/nginx/html/
+COPY styles.css app.js arena.js epic-fight.js data.js favicon.svg /usr/share/nginx/html/
 COPY --from=meta /out/index.html /usr/share/nginx/html/index.html
 COPY --from=meta /out/version.json /usr/share/nginx/html/api/version.json
 EXPOSE 80

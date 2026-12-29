@@ -1,5 +1,6 @@
 import { RESUME_DATA } from './data.js';
 import { initStickmanArena } from './arena.js';
+import { startEpicFight } from './epic-fight.js';
 
 const SECTIONS = ['summary', 'experience', 'projects', 'skills', 'contact'];
 
@@ -10,6 +11,13 @@ const nextBtn = document.getElementById('next-btn');
 const modalEl = document.getElementById('project-modal');
 const modalBodyEl = document.getElementById('modal-body');
 const toastEl = document.getElementById('toast');
+const realFightBtn = document.getElementById('real-fight-btn');
+const epicOverlayEl = document.getElementById('epic-overlay');
+const epicCanvasEl = document.getElementById('epic-canvas');
+const epicMuteBtn = document.getElementById('epic-mute-btn');
+const epicExitBtn = document.getElementById('epic-exit-btn');
+
+let activeEpicFight = null;
 
 const state = {
   section: 'summary',
@@ -424,10 +432,39 @@ document.addEventListener('click', async (e) => {
 prevBtn?.addEventListener('click', () => step(-1));
 nextBtn?.addEventListener('click', () => step(1));
 
+function launchRealFight() {
+  if (activeEpicFight || !epicOverlayEl || !epicCanvasEl) return;
+  closeModal();
+  document.body.classList.add('epic-active');
+  epicOverlayEl.hidden = false;
+  if (epicMuteBtn) epicMuteBtn.textContent = 'SFX: ON';
+  activeEpicFight = startEpicFight({ canvas: epicCanvasEl });
+}
+
+function exitRealFight() {
+  if (!activeEpicFight) return;
+  activeEpicFight.stop();
+  activeEpicFight = null;
+  epicOverlayEl.hidden = true;
+  document.body.classList.remove('epic-active');
+}
+
+realFightBtn?.addEventListener('click', launchRealFight);
+epicExitBtn?.addEventListener('click', exitRealFight);
+epicMuteBtn?.addEventListener('click', () => {
+  if (!activeEpicFight) return;
+  const muted = activeEpicFight.toggleMute();
+  epicMuteBtn.textContent = muted ? 'SFX: OFF' : 'SFX: ON';
+});
+
 window.addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.key === 'Escape') closeModal();
-  else if (e.key === 'ArrowRight') step(1);
+  if (e.key === 'Escape') {
+    if (activeEpicFight) exitRealFight();
+    else closeModal();
+  } else if (activeEpicFight) {
+    return;
+  } else if (e.key === 'ArrowRight') step(1);
   else if (e.key === 'ArrowLeft') step(-1);
   else if (e.key >= '1' && e.key <= '5') go(SECTIONS[Number(e.key) - 1]);
 });
