@@ -1,8 +1,106 @@
 <!doctype html>
 <html lang="en">
-  <head><meta charset="utf-8" /><title>portfolio</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Suyash Chandra — FullStack Developer specializing in Next.js, React, TypeScript, Node.js, Docker, Kubernetes, and Azure."
+    />
+    <meta name="theme-color" content="#dad4bb" />
+    <meta property="og:title" content="Suyash Chandra — FullStack Developer" />
+    <meta
+      property="og:description"
+      content="FullStack Developer at Sapiens, Bengaluru — Next.js, React, TypeScript, Node.js, GraphQL, Docker, Kubernetes, Azure."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Suyash Chandra — FullStack Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
   <body>
-    <h1>portfolio is live on Mac mini!</h1>
-    <p>Deployed via GitHub Actions + Dockge + Cloudflare Tunnel.</p>
+    <!-- Locked 100dvh Zero-Scroll Minimalist Resume SPA -->
+    <div class="resume-shell">
+      <!-- Top Architectural Navigation Header -->
+      <header class="top-header">
+        <div class="top-header__row">
+          <button type="button" class="identity" data-go="summary" aria-label="Suyash Chandra Summary">
+            <span class="sq-mark" aria-hidden="true"></span>
+            <span class="identity__name">SUYASH CHANDRA</span>
+          </button>
+
+          <nav class="primary-nav" aria-label="Resume sections">
+            <button type="button" class="nav-tab is-active" data-go="summary">
+              <span class="nav-sq" aria-hidden="true"></span>
+              <span>SUMMARY</span>
+            </button>
+            <button type="button" class="nav-tab" data-go="experience">
+              <span class="nav-sq" aria-hidden="true"></span>
+              <span>EXPERIENCE</span>
+            </button>
+            <button type="button" class="nav-tab" data-go="projects">
+              <span class="nav-sq" aria-hidden="true"></span>
+              <span>PROJECTS</span>
+            </button>
+            <button type="button" class="nav-tab" data-go="skills">
+              <span class="nav-sq" aria-hidden="true"></span>
+              <span>SKILLS</span>
+            </button>
+            <button type="button" class="nav-tab" data-go="contact">
+              <span class="nav-sq" aria-hidden="true"></span>
+              <span>CONTACT</span>
+            </button>
+          </nav>
+
+          <div class="header-loc">BENGALURU, IN</div>
+        </div>
+        <div class="architectural-rule" aria-hidden="true"></div>
+      </header>
+
+      <!-- Main Zero-Scroll Content Stage -->
+      <main id="resume-stage" class="resume-stage" aria-live="polite"></main>
+
+      <!-- Stickman Weapon Duel Arena (fills open space cleanly above footer) -->
+      <div class="duel-arena" title="Click to clash & swap weapons">
+        <canvas id="duel-canvas" aria-label="Animated stickman weapon duel"></canvas>
+      </div>
+
+      <!-- Bottom Minimal Architectural Footer -->
+      <footer class="bottom-footer">
+        <div class="architectural-rule" aria-hidden="true"></div>
+        <div class="bottom-footer__row">
+          <div class="pager">
+            <button type="button" class="pager-btn" id="prev-btn" aria-label="Previous section">← PREV</button>
+            <span class="pager-count" id="page-counter">01 / 05</span>
+            <button type="button" class="pager-btn" id="next-btn" aria-label="Next section">NEXT →</button>
+          </div>
+
+          <span class="footer-meta">suyashchandra.com</span>
+
+          <span class="footer-keys">KEYS: ← → · 1–5</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Project Details Modal -->
+    <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal__backdrop" data-close-modal></div>
+      <div class="modal__panel n-card">
+        <button type="button" class="pager-btn modal__close" data-close-modal aria-label="Close modal">
+          CLOSE
+        </button>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="./app.js"></script>
   </body>
 </html>
